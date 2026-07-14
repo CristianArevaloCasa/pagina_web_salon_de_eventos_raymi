@@ -57,7 +57,7 @@ export default function Galeria() {
             <a
               href="https://www.facebook.com/salonraymisanjeronimo/photos"
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="inline-block rounded-full border border-gold px-6 py-2.5 text-sm font-medium text-gold transition hover:bg-gold hover:text-navy-900"
             >
               Ver más fotos →
