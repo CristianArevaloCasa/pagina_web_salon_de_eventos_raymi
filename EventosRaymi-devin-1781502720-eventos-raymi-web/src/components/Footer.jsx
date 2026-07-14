@@ -1,15 +1,8 @@
 import { Link } from 'react-router-dom'
 import Logo from './Logo'
 import Icon from './Icon'
-import { CONTACT } from '../data'
-
-const quick = [
-  { to: '/', label: 'Inicio' },
-  { to: '/servicios', label: 'Servicios' },
-  { to: '/paquetes', label: 'Paquetes' },
-  { to: '/reservas', label: 'Reservas' },
-  { to: '/contacto', label: 'Contacto' },
-]
+import { CONTACT, footerLinks as quick } from '../data'
+import { telUrl, mailtoUrl } from '../lib/links'
 
 export default function Footer() {
   return (
@@ -46,11 +39,11 @@ export default function Footer() {
             </li>
             <li className="flex gap-2">
               <Icon name="phone" className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
-              <a href={`tel:${CONTACT.phoneRaw}`} className="hover:text-gold">{CONTACT.phone}</a>
+              <a href={telUrl()} className="hover:text-gold">{CONTACT.phone}</a>
             </li>
             <li className="flex gap-2">
               <Icon name="mail" className="mt-0.5 h-4 w-4 shrink-0 text-gold" />
-              <a href={`mailto:${CONTACT.email}`} className="hover:text-gold">{CONTACT.email}</a>
+              <a href={mailtoUrl()} className="hover:text-gold">{CONTACT.email}</a>
             </li>
             <li className="flex gap-2">
               <Icon name="clock" className="mt-0.5 h-4 w-4 shrink-0 text-gold" />

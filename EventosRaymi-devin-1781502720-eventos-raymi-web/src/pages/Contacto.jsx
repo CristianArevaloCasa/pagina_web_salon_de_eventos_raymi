@@ -1,6 +1,9 @@
 import { useState } from 'react'
-import Icon from '../components/Icon'
+import IconBadge from '../components/IconBadge'
+import FormSuccess from '../components/FormSuccess'
+import WhatsAppIcon from '../components/WhatsAppIcon'
 import { CONTACT } from '../data'
+import { whatsappUrl, EXTERNAL_LINK_PROPS } from '../lib/links'
 
 const info = [
   { icon: 'pin', title: 'Dirección', value: CONTACT.address },
@@ -25,9 +28,7 @@ export default function Contacto() {
         <ul className="mt-10 space-y-6">
           {info.map((i) => (
             <li key={i.title} className="flex gap-4">
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-gold/15 text-gold">
-                <Icon name={i.icon} className="h-5 w-5" />
-              </span>
+              <IconBadge name={i.icon} className="h-10 w-10 shrink-0 rounded-lg" iconClassName="h-5 w-5" />
               <div>
                 <p className="text-sm font-semibold text-gold">{i.title}</p>
                 <p className="text-sm text-white/70">{i.value}</p>
@@ -52,13 +53,10 @@ export default function Contacto() {
         <p className="mt-2 text-sm text-navy-700/70">Te respondemos en menos de 24 horas</p>
 
         {sent ? (
-          <div className="mt-8 rounded-xl border border-gold/40 bg-cream p-8 text-center">
-            <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-gold/15 text-gold">
-              <Icon name="check" className="h-7 w-7" />
-            </span>
-            <h3 className="mt-4 font-serif text-2xl font-bold text-navy">¡Mensaje enviado!</h3>
-            <p className="mt-2 text-sm text-navy-700/70">Gracias por escribirnos. Te contactaremos pronto.</p>
-          </div>
+          <FormSuccess
+            title="¡Mensaje enviado!"
+            message="Gracias por escribirnos. Te contactaremos pronto."
+          />
         ) : (
           <form
             onSubmit={(e) => {
@@ -93,16 +91,13 @@ export default function Contacto() {
         )}
 
         <a
-          href={`https://wa.me/${CONTACT.phoneRaw}`}
-          target="_blank"
-          rel="noopener noreferrer"
+          href={whatsappUrl()}
+          {...EXTERNAL_LINK_PROPS}
           className="mt-6 flex items-center justify-between rounded-xl border border-gray-200 bg-cream px-5 py-4"
         >
           <div className="flex items-center gap-3">
             <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#25D366] text-white">
-              <svg viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor">
-                <path d="M.057 24l1.687-6.163a11.867 11.867 0 0 1-1.587-5.946C.16 5.335 5.495 0 12.05 0a11.82 11.82 0 0 1 8.413 3.488 11.82 11.82 0 0 1 3.48 8.414c-.003 6.557-5.338 11.892-11.893 11.892a11.9 11.9 0 0 1-5.688-1.448L.057 24z" />
-              </svg>
+              <WhatsAppIcon className="h-5 w-5" />
             </span>
             <div>
               <p className="text-sm font-semibold text-navy">Chat por WhatsApp</p>

@@ -107,3 +107,14 @@ export const gallery = [
 ]
 
 export const galleryCategories = ['Todos', 'Boda', 'Quinceañera', 'Cumpleaños', 'Corporativos']
+
+export const navLinks = [
+  { to: '/', label: 'Inicio' },
+  { to: '/servicios', label: 'Servicios' },
+  { to: '/paquetes', label: 'Paquetes' },
+  { to: '/reservas', label: 'Reservas' },
+  { to: '/galeria', label: 'Galeria' },
+  { to: '/contacto', label: 'Contacto' },
+]
+
+export const footerLinks = navLinks.filter((l) => l.to !== '/galeria')
