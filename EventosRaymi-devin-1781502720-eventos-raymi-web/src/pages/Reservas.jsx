@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import FormError from '../components/FormError'
 import Icon from '../components/Icon'
 import { CONTACT } from '../data'
 
@@ -10,11 +11,13 @@ const steps = [
 ]
 
 export default function Reservas() {
-  const [sent, setSent] = useState(false)
+  const [error, setError] = useState('')
 
-  const onSubmit = (e) => {
-    e.preventDefault()
-    setSent(true)
+  const onSubmit = (event) => {
+    event.preventDefault()
+    setError(
+      'El formulario aún no está conectado a un servicio de reservas. Contáctanos por WhatsApp para solicitar tu fecha.',
+    )
   }
 
   return (
@@ -26,60 +29,49 @@ export default function Reservas() {
           Completa el formulario y nos contactaremos contigo en menos de 24 horas
         </p>
 
-        {sent ? (
-          <div className="mt-8 rounded-xl border border-gold/40 bg-white p-8 text-center">
-            <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-gold/15 text-gold">
-              <Icon name="check" className="h-7 w-7" />
-            </span>
-            <h3 className="mt-4 font-serif text-2xl font-bold text-navy">¡Solicitud enviada!</h3>
-            <p className="mt-2 text-sm text-navy-700/70">
-              Gracias por tu interés. Nos pondremos en contacto contigo muy pronto.
-            </p>
+        <form onSubmit={onSubmit} className="mt-8 space-y-5">
+          <div>
+            <label className="field-label">Nombre completo</label>
+            <input className="field-input" placeholder="Tu nombre y apellido" required />
           </div>
-        ) : (
-          <form onSubmit={onSubmit} className="mt-8 space-y-5">
+          <div>
+            <label className="field-label">Correo electrónico</label>
+            <input type="email" className="field-input" placeholder="tu@correo.com" required />
+          </div>
+          <div>
+            <label className="field-label">Teléfono / WhatsApp</label>
+            <input className="field-input" placeholder="+51 ...." required />
+          </div>
+          <div>
+            <label className="field-label">Tipo de evento</label>
+            <input className="field-input" placeholder="BODA / MATRIMONIO" />
+          </div>
+          <div className="grid grid-cols-2 gap-4">
             <div>
-              <label className="field-label">Nombre completo</label>
-              <input className="field-input" placeholder="Tu nombre y apellido" required />
-            </div>
-            <div>
-              <label className="field-label">Correo electrónico</label>
-              <input type="email" className="field-input" placeholder="tu@correo.com" required />
-            </div>
-            <div>
-              <label className="field-label">Teléfono / WhatsApp</label>
-              <input className="field-input" placeholder="+51 ...." required />
-            </div>
-            <div>
-              <label className="field-label">Tipo de evento</label>
-              <input className="field-input" placeholder="BODA / MATRIMONIO" />
-            </div>
-            <div className="grid grid-cols-2 gap-4">
-              <div>
-                <label className="field-label">Fecha del evento</label>
-                <input type="date" className="field-input" />
-              </div>
-              <div>
-                <label className="field-label">Número de invitados</label>
-                <input type="number" min="1" className="field-input" placeholder="150" />
-              </div>
+              <label className="field-label">Fecha del evento</label>
+              <input type="date" className="field-input" />
             </div>
             <div>
-              <label className="field-label">Paquete de interés</label>
-              <select className="field-input">
-                <option value="">BÁSICO / PREMIUM / VIP</option>
-                <option>Básico</option>
-                <option>Premium</option>
-                <option>VIP</option>
-              </select>
+              <label className="field-label">Número de invitados</label>
+              <input type="number" min="1" className="field-input" placeholder="150" />
             </div>
-            <div>
-              <label className="field-label">Mensaje adicional</label>
-              <textarea rows="4" className="field-input" placeholder="Cuéntanos más sobre tu evento ...." />
-            </div>
-            <button type="submit" className="btn-gold w-full">Enviar Solicitud</button>
-          </form>
-        )}
+          </div>
+          <div>
+            <label className="field-label">Paquete de interés</label>
+            <select className="field-input">
+              <option value="">BÁSICO / PREMIUM / VIP</option>
+              <option>Básico</option>
+              <option>Premium</option>
+              <option>VIP</option>
+            </select>
+          </div>
+          <div>
+            <label className="field-label">Mensaje adicional</label>
+            <textarea rows="4" className="field-input" placeholder="Cuéntanos más sobre tu evento ...." />
+          </div>
+          <FormError message={error} />
+          <button type="submit" className="btn-gold w-full">Enviar Solicitud</button>
+        </form>
       </div>
 
       {/* Info */}

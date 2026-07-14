@@ -1,7 +1,16 @@
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import FormError from '../components/FormError'
 import Logo from '../components/Logo'
 
 export default function Login() {
+  const [error, setError] = useState('')
+
+  const onSubmit = (event) => {
+    event.preventDefault()
+    setError('El inicio de sesión aún no está conectado al sistema de clientes.')
+  }
+
   return (
     <div className="min-h-screen bg-navy-900 text-white lg:grid lg:grid-cols-2">
       {/* Left panel */}
@@ -41,10 +50,7 @@ export default function Login() {
           <h2 className="font-serif text-4xl font-bold">Iniciar sesión</h2>
           <p className="mt-2 text-sm text-navy-700/70">Ingresa tus credenciales para continuar</p>
 
-          <form
-            className="mt-8 space-y-5"
-            onSubmit={(e) => e.preventDefault()}
-          >
+          <form className="mt-8 space-y-5" onSubmit={onSubmit}>
             <div>
               <label className="field-label">Correo electrónico</label>
               <input type="email" className="field-input" placeholder="tu@correo.com" required />
@@ -56,6 +62,7 @@ export default function Login() {
                 <a href="#" className="text-sm text-gold hover:underline">¿Olvidaste tu contraseña?</a>
               </div>
             </div>
+            <FormError message={error} />
             <button type="submit" className="btn-navy w-full">INGRESAR</button>
           </form>
 
