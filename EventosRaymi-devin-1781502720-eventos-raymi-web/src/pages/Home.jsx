@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom'
 import Icon from '../components/Icon'
 import PackageCard from '../components/PackageCard'
 import { CONTACT, heroFeatures, packages } from '../data'
+import { telUrl } from '../lib/links'
 
 const HERO_IMG = '/images/hero.jpg'
 
@@ -68,7 +69,7 @@ export default function Home() {
           </div>
           <div className="flex gap-4">
             <Link to="/reservas" className="btn-gold">Reservar Ahora</Link>
-            <a href={`tel:${CONTACT.phoneRaw}`} className="btn-outline">{CONTACT.phone}</a>
+            <a href={telUrl()} className="btn-outline">{CONTACT.phone}</a>
           </div>
         </div>
       </section>

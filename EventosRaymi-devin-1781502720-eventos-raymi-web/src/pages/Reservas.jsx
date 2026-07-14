@@ -1,6 +1,8 @@
 import { useState } from 'react'
 import Icon from '../components/Icon'
+import FormSuccess from '../components/FormSuccess'
 import { CONTACT } from '../data'
+import { whatsappUrl, EXTERNAL_LINK_PROPS } from '../lib/links'
 
 const steps = [
   { n: '1', title: 'Envías tu solicitud', text: 'Completa el formulario con los detalles' },
@@ -27,15 +29,11 @@ export default function Reservas() {
         </p>
 
         {sent ? (
-          <div className="mt-8 rounded-xl border border-gold/40 bg-white p-8 text-center">
-            <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-gold/15 text-gold">
-              <Icon name="check" className="h-7 w-7" />
-            </span>
-            <h3 className="mt-4 font-serif text-2xl font-bold text-navy">¡Solicitud enviada!</h3>
-            <p className="mt-2 text-sm text-navy-700/70">
-              Gracias por tu interés. Nos pondremos en contacto contigo muy pronto.
-            </p>
-          </div>
+          <FormSuccess
+            className="bg-white"
+            title="¡Solicitud enviada!"
+            message="Gracias por tu interés. Nos pondremos en contacto contigo muy pronto."
+          />
         ) : (
           <form onSubmit={onSubmit} className="mt-8 space-y-5">
             <div>
@@ -129,9 +127,8 @@ export default function Reservas() {
           <p className="mt-2 font-semibold">WhatsApp directo</p>
           <p className="text-sm text-white/60">{CONTACT.phone}</p>
           <a
-            href={`https://wa.me/${CONTACT.phoneRaw}`}
-            target="_blank"
-            rel="noopener noreferrer"
+            href={whatsappUrl()}
+            {...EXTERNAL_LINK_PROPS}
             className="btn-gold mt-4"
           >
             Chatear ahora

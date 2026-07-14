@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import PageBanner from '../components/PageBanner'
 import Icon from '../components/Icon'
+import IconBadge from '../components/IconBadge'
 import { services } from '../data'
 
 export default function Servicios() {
@@ -19,9 +20,7 @@ export default function Servicios() {
               key={s.title}
               className="flex gap-4 rounded-xl border border-gray-100 bg-cream/60 p-6 transition hover:border-gold/40 hover:shadow-sm"
             >
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-gold/15 text-gold">
-                <Icon name={s.icon} className="h-6 w-6" />
-              </span>
+              <IconBadge name={s.icon} className="h-12 w-12 shrink-0 rounded-lg" />
               <div>
                 <h3 className="font-serif text-xl font-bold text-navy">{s.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-navy-700/80">{s.text}</p>

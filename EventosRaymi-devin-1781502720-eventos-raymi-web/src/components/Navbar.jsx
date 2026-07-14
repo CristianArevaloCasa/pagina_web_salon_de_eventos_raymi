@@ -1,15 +1,7 @@
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import Logo from './Logo'
-
-const links = [
-  { to: '/', label: 'Inicio' },
-  { to: '/servicios', label: 'Servicios' },
-  { to: '/paquetes', label: 'Paquetes' },
-  { to: '/reservas', label: 'Reservas' },
-  { to: '/galeria', label: 'Galeria' },
-  { to: '/contacto', label: 'Contacto' },
-]
+import { navLinks as links } from '../data'
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
