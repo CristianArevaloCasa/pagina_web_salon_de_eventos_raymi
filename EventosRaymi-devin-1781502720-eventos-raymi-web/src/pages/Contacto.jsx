@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import FormError from '../components/FormError'
 import Icon from '../components/Icon'
 import { CONTACT } from '../data'
 
@@ -10,7 +11,14 @@ const info = [
 ]
 
 export default function Contacto() {
-  const [sent, setSent] = useState(false)
+  const [error, setError] = useState('')
+
+  const onSubmit = (event) => {
+    event.preventDefault()
+    setError(
+      'El formulario aún no está conectado a un servicio de envío. Contáctanos por WhatsApp para enviar tu consulta.',
+    )
+  }
 
   return (
     <section className="grid min-h-screen lg:grid-cols-2">
@@ -51,46 +59,31 @@ export default function Contacto() {
         <h2 className="font-serif text-3xl font-bold text-navy">Envíanos un mensaje</h2>
         <p className="mt-2 text-sm text-navy-700/70">Te respondemos en menos de 24 horas</p>
 
-        {sent ? (
-          <div className="mt-8 rounded-xl border border-gold/40 bg-cream p-8 text-center">
-            <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-gold/15 text-gold">
-              <Icon name="check" className="h-7 w-7" />
-            </span>
-            <h3 className="mt-4 font-serif text-2xl font-bold text-navy">¡Mensaje enviado!</h3>
-            <p className="mt-2 text-sm text-navy-700/70">Gracias por escribirnos. Te contactaremos pronto.</p>
+        <form onSubmit={onSubmit} className="mt-8 space-y-5">
+          <div>
+            <label className="field-label">Nombre completo</label>
+            <input className="field-input" placeholder="Tu nombre y apellido" required />
           </div>
-        ) : (
-          <form
-            onSubmit={(e) => {
-              e.preventDefault()
-              setSent(true)
-            }}
-            className="mt-8 space-y-5"
-          >
-            <div>
-              <label className="field-label">Nombre completo</label>
-              <input className="field-input" placeholder="Tu nombre y apellido" required />
-            </div>
-            <div>
-              <label className="field-label">Correo electrónico</label>
-              <input type="email" className="field-input" placeholder="tu@correo.com" required />
-            </div>
-            <div>
-              <label className="field-label">Asunto</label>
-              <select className="field-input">
-                <option>Consulta sobre paquetes</option>
-                <option>Disponibilidad de fechas</option>
-                <option>Solicitar cotización</option>
-                <option>Otro</option>
-              </select>
-            </div>
-            <div>
-              <label className="field-label">Mensaje adicional</label>
-              <textarea rows="5" className="field-input" placeholder="Cuéntanos más sobre tu evento ...." required />
-            </div>
-            <button type="submit" className="btn-navy w-full">Enviar Mensaje</button>
-          </form>
-        )}
+          <div>
+            <label className="field-label">Correo electrónico</label>
+            <input type="email" className="field-input" placeholder="tu@correo.com" required />
+          </div>
+          <div>
+            <label className="field-label">Asunto</label>
+            <select className="field-input">
+              <option>Consulta sobre paquetes</option>
+              <option>Disponibilidad de fechas</option>
+              <option>Solicitar cotización</option>
+              <option>Otro</option>
+            </select>
+          </div>
+          <div>
+            <label className="field-label">Mensaje adicional</label>
+            <textarea rows="5" className="field-input" placeholder="Cuéntanos más sobre tu evento ...." required />
+          </div>
+          <FormError message={error} />
+          <button type="submit" className="btn-navy w-full">Enviar Mensaje</button>
+        </form>
 
         <a
           href={`https://wa.me/${CONTACT.phoneRaw}`}
